@@ -51,3 +51,7 @@ Use Exec for writes without returned rows. For OUTPUT results borrow Connection 
 For a disposable demo database only, APPLY_NOTES_MIGRATION=yes go run ./examples/migrate installs dbo.notes using the current connection. Use a separate deploy identity. The example takes a transaction-scoped application lock, checks the embedded script digest and records version 1. Re-running the same version is safe. Add new forward scripts for schema changes and prepare application-specific recovery before deployment. It never creates a database.
 
 Before upgrading, review CHANGELOG.md and re-run the engine suite on an isolated instance. No stable API guarantee before v1.
+
+## Configuration logging
+
+Formatting a connection or provider configuration with `fmt` or encoding it as JSON now produces a redacted value. Use explicit application configuration fields for persistence. Never log individual credentials or URLs.
