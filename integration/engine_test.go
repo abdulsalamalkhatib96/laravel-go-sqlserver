@@ -11,6 +11,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -157,35 +158,50 @@ func TestLocks(t *testing.T) {
 	_, err = m.Exec(ctx, "default", "SET LOCK_TIMEOUT 120; "+update, 1)
 	kind(t, err, s.LockTimeout)
 	check(t, tx.Rollback())
-	ready := make(chan struct{}, 2)
-	var wg sync.WaitGroup
-	results := make(chan error, 2)
-	for i := 1; i <= 2; i++ {
-		wg.Go(func() {
-			results <- m.Transaction(ctx, "default", sql.LevelReadCommitted, 1, func(ctx context.Context, tx *sql.Tx) error {
-				if _, err := tx.ExecContext(ctx, "SET LOCK_TIMEOUT -1; "+update, i); err != nil {
-					return err
-				}
-				ready <- struct{}{}
-				for len(ready) < 2 {
+	for attempts := 1; attempts <= 2; attempts++ {
+		var entered atomic.Int32
+		ready := make(chan struct{})
+		results := make(chan error, 2)
+		var wg sync.WaitGroup
+		for i := 1; i <= 2; i++ {
+			wg.Go(func() {
+				results <- m.Transaction(ctx, "default", sql.LevelReadCommitted, attempts, func(ctx context.Context, tx *sql.Tx) error {
+					if _, err := tx.ExecContext(ctx, "SET LOCK_TIMEOUT -1; "+update, i); err != nil {
+						return err
+					}
+					if entered.Add(1) == 2 {
+						close(ready)
+					}
 					select {
 					case <-ctx.Done():
 						return ctx.Err()
-					case <-time.After(time.Millisecond):
+					case <-ready:
 					}
-				}
-				_, err := tx.ExecContext(ctx, update, 3-i)
-				return err
+					_, err := tx.ExecContext(ctx, update, 3-i)
+					return err
+				})
 			})
-		})
+		}
+		wg.Wait()
+		a, b := <-results, <-results
+		if a == nil {
+			a, b = b, a
+		}
+		check(t, b)
+		if attempts == 1 {
+			kind(t, a, s.Deadlock)
+		} else {
+			check(t, a)
+			if entered.Load() != 3 {
+				t.Fatal("expected one full replay")
+			}
+			var sum int
+			check(t, db.QueryRowContext(ctx, "SELECT SUM(n) FROM dbo.go_lock").Scan(&sum))
+			if sum != 6 {
+				t.Fatal("unexpected committed increments")
+			}
+		}
 	}
-	wg.Wait()
-	a, b := <-results, <-results
-	if a == nil {
-		a, b = b, a
-	}
-	check(t, b)
-	kind(t, a, s.Deadlock)
 	var col string
 	check(t, db.QueryRowContext(ctx, "SELECT name FROM sys.default_constraints WHERE parent_object_id=OBJECT_ID('dbo.go_lock')").Scan(&col))
 	if col != "DF_go_n" {

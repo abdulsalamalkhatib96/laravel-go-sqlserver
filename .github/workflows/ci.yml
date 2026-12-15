@@ -56,5 +56,7 @@ jobs:
           done
           "$RUNNER_TEMP/basic"
           (cd examples/laravel && go run .)
+          APPLY_NOTES_MIGRATION=yes go run ./examples/migrate
+          APPLY_NOTES_MIGRATION=yes go run ./examples/migrate
           go test -tags integration -race -count=1 -timeout=120s -v ./integration
           go test -tags integration -run '^$' -bench BenchmarkRead -benchmem ./integration
