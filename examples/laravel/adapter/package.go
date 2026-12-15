@@ -1,21 +1,13 @@
-// Package adapter registers an externally owned manager with Laravel Go v0.3.0.
+// Package adapter preserves the demo import path while exercising the public adapter.
 package adapter
 
 import (
 	"context"
+
 	server "github.com/abdulsalamalkhatib96/laravel-go-sqlserver"
-	laravel "go.laravel.com"
+	bridge "github.com/abdulsalamalkhatib96/laravel-go-sqlserver/laravel"
 )
 
-type Package struct{ Manager *server.Manager }
+type Package = bridge.Package
 
-var _ laravel.Package = Package{}
-
-func (p Package) Register(r *laravel.Registrar) error {
-	if p.Manager == nil {
-		return server.ErrConfig
-	}
-	r.Services(p.Manager)
-	return nil
-}
-func From(ctx context.Context) *server.Manager { return laravel.ServicesOf[*server.Manager](ctx) }
+func From(ctx context.Context) *server.Manager { return bridge.From(ctx) }

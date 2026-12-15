@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15]
-        module: [".", "examples/laravel"]
+        module: [".", "laravel", "examples/laravel"]
     runs-on: ${{ matrix.os }}
     defaults:
       run:

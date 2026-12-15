@@ -1,6 +1,6 @@
 # laravel-go-sqlserver
 
-Encrypted Microsoft SQL Server pools for Go applications, with an experimental Laravel Go service example. Uses Microsoft go-mssqldb and database/sql. **Untagged development version.** The application supplies T-SQL. Laravel's model builder, schema builder and transaction manager do not target these connections.
+Encrypted Microsoft SQL Server pools for Go applications, with an independently importable Laravel Go service adapter. Uses Microsoft go-mssqldb and database/sql. **Untagged development version.** The application supplies T-SQL. Laravel's model builder, schema builder and transaction manager do not target these connections.
 
 ## Try it
 
@@ -55,3 +55,7 @@ Before upgrading, review CHANGELOG.md and re-run the engine suite on an isolated
 ## Configuration logging
 
 Formatting a connection or provider configuration with `fmt` or encoding it as JSON now produces a redacted value. Use explicit application configuration fields for persistence. Never log individual credentials or URLs.
+
+## Laravel Go module
+
+Install `github.com/abdulsalamalkhatib96/laravel-go-sqlserver/laravel@<reviewed-commit>` as a separate module. Import it as `bridge`, register `bridge.Package{Manager: m}` in application packages, and resolve `bridge.From(req.Context())`. The application owns the manager and closes it after draining requests. Pool registration does not perform a connectivity check. Use `Manager.Ping` for readiness. The root module remains independent of the framework.

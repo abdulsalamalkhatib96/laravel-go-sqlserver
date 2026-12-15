@@ -4,6 +4,7 @@ go 1.27.0
 
 require (
 	github.com/abdulsalamalkhatib96/laravel-go-sqlserver v0.0.0
+	github.com/abdulsalamalkhatib96/laravel-go-sqlserver/laravel v0.0.0
 	go.laravel.com v0.3.0
 )
 
@@ -45,3 +46,5 @@ require (
 )
 
 replace github.com/abdulsalamalkhatib96/laravel-go-sqlserver => ../..
+
+replace github.com/abdulsalamalkhatib96/laravel-go-sqlserver/laravel => ../../laravel
