@@ -1,6 +1,6 @@
 # laravel-go-sqlserver
 
-Encrypted Microsoft SQL Server pools for Go applications, with an independently importable Laravel Go service adapter. Uses Microsoft go-mssqldb and database/sql. **Untagged development version.** The application supplies T-SQL. Laravel's model builder, schema builder and transaction manager do not target these connections.
+Encrypted Microsoft SQL Server pools for Go applications, with an independently importable Laravel Go service adapter. Uses Microsoft go-mssqldb and database/sql. **v1.0.0 core.** The application supplies T-SQL. Laravel's model builder, schema builder and transaction manager do not target these connections.
 
 ## Try it
 
@@ -14,7 +14,7 @@ go run ./examples/basic
 (cd examples/laravel && go run .)
 ```
 
-The first program round-trips Arabic text. The second registers a manager using go.laravel.com v0.3.0, retrieves it from an application context and pings the database. Its local replace directive points to the checkout. Keep the example module separate from your core dependencies. For external builds, pin the reviewed commit with go get github.com/abdulsalamalkhatib96/laravel-go-sqlserver@COMMIT_SHA.
+The first program round-trips Arabic text. The second registers a manager using go.laravel.com v0.3.0, retrieves it from an application context and pings the database. Its local replace directive points to the checkout. Keep the example module separate from your core dependencies. For external builds, pin the reviewed commit with go get github.com/abdulsalamalkhatib96/laravel-go-sqlserver@v1.0.0.
 
 ## Query an existing table
 
@@ -50,7 +50,7 @@ Use Exec for writes without returned rows. For OUTPUT results borrow Connection 
 
 For a disposable demo database only, APPLY_NOTES_MIGRATION=yes go run ./examples/migrate installs dbo.notes using the current connection. Use a separate deploy identity. The example takes a transaction-scoped application lock, checks the embedded script digest and records version 1. Re-running the same version is safe. Add new forward scripts for schema changes and prepare application-specific recovery before deployment. It never creates a database.
 
-Before upgrading, review CHANGELOG.md and re-run the engine suite on an isolated instance. No stable API guarantee before v1.
+Before upgrading, review CHANGELOG.md and re-run the engine suite on an isolated instance. The framework adapter remains experimental.
 
 ## Configuration logging
 
