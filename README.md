@@ -1,4 +1,14 @@
-# laravel-go-sqlserver
+# ![Laravel Go SQL Server • Encrypted connection pools](https://raw.githubusercontent.com/abdulsalamalkhatib96/abdulsalamalkhatib96/main/banners/sqlserver.png)
+
+[![Tagged v1.0.0](https://img.shields.io/badge/tag-v1.0.0-096879?style=flat-square)](https://github.com/abdulsalamalkhatib96/laravel-go-sqlserver/tree/v1.0.0)
+[![CI on main](https://github.com/abdulsalamalkhatib96/laravel-go-sqlserver/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abdulsalamalkhatib96/laravel-go-sqlserver/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-14324c?style=flat-square)](LICENSE)
+
+[Example](#query-an-existing-table) · [All 14 packages](https://github.com/abdulsalamalkhatib96/abdulsalamalkhatib96/blob/main/PACKAGES.md) · [Releases](https://github.com/abdulsalamalkhatib96/laravel-go-sqlserver/releases) · [Issues](https://github.com/abdulsalamalkhatib96/laravel-go-sqlserver/issues)
+
+| Tagged version | Go module | Laravel Go target | Status |
+| --- | --- | --- | --- |
+| [v1.0.0](https://github.com/abdulsalamalkhatib96/laravel-go-sqlserver/tree/v1.0.0) | 1.27.0+ | v0.3.0 example | Stable core · experimental adapter |
 
 Encrypted Microsoft SQL Server pools for Go applications, with an independently importable Laravel Go service adapter. Uses Microsoft go-mssqldb and database/sql. **v1.0.0 core.** The application supplies T-SQL. Laravel's model builder, schema builder and transaction manager do not target these connections.
 
